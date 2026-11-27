@@ -12,7 +12,7 @@
   background:var(--paper);border:2px solid var(--teal);
 }
 .t-when{
-  font-family:"IBM Plex Mono",monospace;font-size:.78rem;
+  font-family:var(--mono);font-size:.78rem;
   color:var(--amber);letter-spacing:.06em;
 }
 .t-role{font-weight:700;font-size:1.05rem;margin:.2rem 0 .1rem}
