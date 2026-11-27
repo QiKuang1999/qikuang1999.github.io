@@ -1,0 +1,155 @@
+<!-- ============ PROJECTS（中文） ============ -->
+<!-- 结构与英文版 sections/projects.html 相同：每个 <details class="proj">
+     是一行，点击后展开为一张宽卡片（.proj-card）。 -->
+<section id="projects">
+  <div class="section-inner">
+    <p class="sec-label">项目精选</p>
+    <h2>塑造我技能的项目。</h2>
+
+    <div class="proj-list reveal">
+
+      <!-- "open" = 页面打开时默认展开 -->
+      <details class="proj" open>
+        <summary>
+          <span class="proj-num">01</span>
+          <span class="proj-head">
+            <span class="proj-title">学校层面的数据收集</span>
+            <span class="proj-tag">OECD · INES ·《教育概览》</span>
+          </span>
+          <span class="proj-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="proj-card proj-split">
+          <div class="proj-text">
+            <p class="proj-lead">INES 首次针对小学和初中开展的学校层面数据收集，最终形成《教育概览》中可比的区域统计数据和地图。</p>
+            <p>利用现有的开放数据库论证项目的可行性，争取到各国代表的同意，并设计了数据收集模板。随后将项目扩展为与 ETER 数据库的合作，涵盖问卷设计、数据验证和地理空间匹配。成果发表于《教育概览》2024（D2 和 D5 章）和 2025（B4 和 D5 章）。</p>
+            <div class="tools"><span class="chip">R</span><span class="chip">GIS</span><span class="chip">区域统计</span><span class="chip">数据可视化</span></div>
+          </div>
+          <div class="proj-thumbs">
+            <a class="thumb" href="images/eag2024-figD2-3.jpg" data-lightbox data-caption="各小学的生师比分布：大都市地区与非大都市地区（2022）。来源：OECD (2024)，《教育概览 2024》，图 D2.3。">
+              <img src="images/eag2024-figD2-3-thumb.jpg" alt="各国小学生师比分布，按地区类型区分" loading="lazy">
+              <span>图 D2.3 · 学校层面的分布</span>
+            </a>
+            <a class="thumb" href="images/eag2024-figD2-6.jpg" data-lightbox data-caption="各次国家级区域中小规模学校的占比（2022）。来源：OECD (2024)，《教育概览 2024》，图 D2.6。">
+              <img src="images/eag2024-figD2-6-thumb.jpg" alt="欧洲各次国家级区域小规模学校占比地图" loading="lazy">
+              <span>图 D2.6 · 各区域小规模学校占比</span>
+            </a>
+          </div>
+        </div>
+      </details>
+
+      <details class="proj">
+        <summary>
+          <span class="proj-num">02</span>
+          <span class="proj-head">
+            <span class="proj-title">多层方差分解</span>
+            <span class="proj-tag">OECD · TALIS · 方法</span>
+          </span>
+          <span class="proj-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="proj-card">
+          <p class="proj-lead">把教师相关指标的差异分解到国家、学校和校内三个层面，看清教师之间的差异究竟来自哪里。</p>
+          <p>针对每个教育系统分别估计两层模型，并在合并样本上估计一个三层模型；模型基于 TALIS 的两阶段抽样设计，在各层使用条件权重，并对各教育系统使用参议院权重（senate weighting）。为 TALIS 2024 校长报告提供方差成分及其占比。<a href="notes/variance-decomposition.html">阅读方法笔记（英文）→</a></p>
+          <div class="tools"><span class="chip">多层模型</span><span class="chip">抽样权重</span><span class="chip">WeMix</span><span class="chip">R</span></div>
+        </div>
+      </details>
+
+      <details class="proj">
+        <summary>
+          <span class="proj-num">03</span>
+          <span class="proj-head">
+            <span class="proj-title">教师数据：UOE PERS 与 TEACH</span>
+            <span class="proj-tag">OECD · INES</span>
+          </span>
+          <span class="proj-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="proj-card">
+          <p class="proj-lead">负责 UOE 数据收集中的人员问卷和教师模块。</p>
+          <p>清理和验证数据，构建关于教师队伍的国际可比指标。</p>
+          <div class="tools"><span class="chip">R</span><span class="chip">Stata</span><span class="chip">指标</span></div>
+        </div>
+      </details>
+
+      <details class="proj">
+        <summary>
+          <span class="proj-num">04</span>
+          <span class="proj-head">
+            <span class="proj-title">从 Stata 迁移到 R，开发内部 R 包</span>
+            <span class="proj-tag">OECD · INES</span>
+          </span>
+          <span class="proj-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="proj-card">
+          <p class="proj-lead">把指标生产流程从 Stata do 文件迁移到可复现的 R 工作流程。</p>
+          <p>内部 R 包确保各项指标在方法上保持一致，数据处理流程用 GitLab 进行版本管理。</p>
+          <div class="tools"><span class="chip">R 包</span><span class="chip">可复现性</span><span class="chip">版本管理</span></div>
+        </div>
+      </details>
+
+      <details class="proj">
+        <summary>
+          <span class="proj-num">05</span>
+          <span class="proj-head">
+            <span class="proj-title">面对气候变异的韧性</span>
+            <span class="proj-tag">硕士论文 · 巴黎经济学院</span>
+          </span>
+          <span class="proj-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="proj-card">
+          <p class="proj-lead">2009–2018 年，孟加拉国农村家庭如何在农业生产上应对洪水和干旱。</p>
+          <p>结合 MODIS 卫星洪水地图、CRU 降水数据（以 12 个月 SPI 识别干旱月份）、年度土地覆盖地图以及三轮孟加拉国综合家庭调查（BIHS），使用双向固定效应模型，并进行中介分析和安慰剂检验。结果显示，耕地面积几乎没有变化，家庭是在原有耕地内部进行调整：洪水之后把部分地块从水稻改种其他作物，干旱时则减少堆肥和农药支出。</p>
+          <div class="tools"><span class="chip">卫星数据</span><span class="chip">计量经济学</span><span class="chip">QGIS</span><span class="chip">R</span><span class="chip">Stata</span><span class="chip">Python</span></div>
+        </div>
+      </details>
+
+      <details class="proj">
+        <summary>
+          <span class="proj-num">06</span>
+          <span class="proj-head">
+            <span class="proj-title">环境规制与文本数据</span>
+            <span class="proj-tag">研究 · 印度</span>
+          </span>
+          <span class="proj-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="proj-card">
+          <p class="proj-lead">对 18,000 多份关于印度采砂业监管的网络抓取文档进行机器学习分析。</p>
+          <p>担任"环境规制的政治经济学"研究项目的研究助理。用 R 处理和分析文档，训练监督式机器学习模型预测文档质量；用 QGIS 和 Python 计算采矿点的空间指标（距离、面积及其他地理参数）。</p>
+          <div class="tools"><span class="chip">R</span><span class="chip">Python</span><span class="chip">QGIS</span><span class="chip">机器学习</span><span class="chip">文本数据</span></div>
+        </div>
+      </details>
+
+      <details class="proj">
+        <summary>
+          <span class="proj-num">07</span>
+          <span class="proj-head">
+            <span class="proj-title">易地扶贫搬迁后的社会融合</span>
+            <span class="proj-tag">研究 · 中国</span>
+          </span>
+          <span class="proj-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="proj-card">
+          <p class="proj-lead">带领团队调研贵州 500 多名易地扶贫搬迁相关人员，合著论文发表于《贵州大学学报》（2021）。</p>
+          <p>设计问卷，捕捉搬迁对黄平县搬迁群众在经济、社会和心理方面的影响；对搬迁群众、政府工作人员和当地工厂负责人开展实地调查和访谈，基于 478 份有效问卷提出促进社会融合、改善生活质量的对策。获"挑战杯"省级和校级奖项。</p>
+          <div class="tools"><span class="chip">问卷设计</span><span class="chip">实地调研</span><span class="chip">访谈</span></div>
+        </div>
+      </details>
+
+      <details class="proj">
+        <summary>
+          <span class="proj-num">08</span>
+          <span class="proj-head">
+            <span class="proj-title">财政转移支付与开发区</span>
+            <span class="proj-tag">研究 · 中国</span>
+          </span>
+          <span class="proj-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="proj-card">
+          <p class="proj-lead">在两个城市经济学项目中担任研究助理：财政转移支付与人口集聚，以及开发区与企业创新。</p>
+          <p><b>财政转移支付。</b>用 Stata 收集、清理 672 个城市和 2,863 个区县的数据并进行名称匹配，用多种方法估算不同层面的全要素生产率（TFP），并绘制不同年份、不同地区 TFP 与财政转移支付关系的图表。</p>
+          <p><b>开发区。</b>用 ArcGIS 绘制 2,000 多个开发区的地图，提取边界和属性信息，并在 QGIS 中进行区域统计，把开发区特征与企业层面的结果联系起来。</p>
+          <div class="tools"><span class="chip">Stata</span><span class="chip">TFP 估算</span><span class="chip">ArcGIS</span><span class="chip">QGIS</span></div>
+        </div>
+      </details>
+
+    </div>
+  </div>
+</section>

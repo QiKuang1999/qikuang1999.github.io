@@ -17,11 +17,40 @@
    the new sections instead of using old cached copies. */
 const VERSION = new URL(document.currentScript.src).searchParams.get('v') || '';
 
+/* Language: English unless the visitor chose Chinese. ?lang=zh or ?lang=en
+   in the address sets it (and is remembered); otherwise the last choice
+   is used. Chinese sections live in sections/zh/ with the same file names. */
+const LANG = (() => {
+  const asked = new URLSearchParams(location.search).get('lang');
+  try {
+    if (asked === 'zh' || asked === 'en') localStorage.setItem('lang', asked);
+    return localStorage.getItem('lang') === 'zh' ? 'zh' : 'en';
+  } catch (e) {
+    return asked === 'zh' ? 'zh' : 'en';
+  }
+})();
+if (LANG === 'zh') {
+  document.documentElement.lang = 'zh-CN';
+  document.title = '邝琪 — 应用经济学者与数据科学家';
+}
+
+/* The EN / 中文 button in the top bar: remember the choice and reload
+   in that language, staying on the same page. */
+document.addEventListener('click', (e) => {
+  const sw = e.target.closest('.lang-switch');
+  if (!sw) return;
+  e.preventDefault();
+  try { localStorage.setItem('lang', sw.dataset.lang); } catch (err) {}
+  location.href = location.pathname + '?lang=' + sw.dataset.lang + location.hash;
+});
+
 async function loadSections() {
   const slots = document.querySelectorAll('[data-include]');
 
   await Promise.all([...slots].map(async (slot) => {
-    const file = slot.dataset.include;
+    const file = LANG === 'zh'
+      ? slot.dataset.include.replace('sections/', 'sections/zh/')
+      : slot.dataset.include;
     try {
       const res = await fetch(VERSION ? file + '?v=' + VERSION : file);
       if (!res.ok) throw new Error(res.status);

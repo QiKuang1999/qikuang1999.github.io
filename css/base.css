@@ -150,3 +150,18 @@ section[data-page]{border-bottom:none;padding-top:7.5rem}   /* room under the fi
 .hero[data-page]{border-bottom:none}
 .topnav a.active{color:var(--ink);box-shadow:inset 0 -1px 0 var(--teal)}
 @media(prefers-reduced-motion:reduce){[data-page]{animation:none}}
+
+/* ---------- language switch + Chinese typography ---------- */
+.topnav a.lang-switch{
+  border:1px solid var(--hairline);border-radius:999px;
+  padding:.05rem .65rem;margin-left:.2rem;color:var(--ink);
+}
+.topnav a.lang-switch:hover{border-color:var(--ink)}
+html[lang="zh-CN"] .sec-label,
+html[lang="zh-CN"] .hero-eyebrow,
+html[lang="zh-CN"] .card-tag,
+html[lang="zh-CN"] .proj-tag,
+html[lang="zh-CN"] .more summary{letter-spacing:.06em}
+html[lang="zh-CN"] h2{max-width:18em}
+html[lang="zh-CN"] h1.hero-name{max-width:none;letter-spacing:.02em}
+html[lang="zh-CN"] h1 .accent{font-style:normal}   /* no fake italics for Chinese */
