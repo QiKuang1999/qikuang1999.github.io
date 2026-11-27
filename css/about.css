@@ -1,0 +1,10 @@
+/* ABOUT — portrait + profile text */
+.about-grid{display:grid;grid-template-columns:220px 1fr;gap:3.5rem;align-items:start}
+@media(max-width:760px){.about-grid{grid-template-columns:1fr;gap:2rem}}
+.portrait{
+  width:200px;height:200px;border-radius:50%;object-fit:cover;
+  border:1px solid var(--hairline);
+  box-shadow:0 12px 32px rgba(22,40,60,.12);
+}
+.about-copy p{margin-bottom:1.1rem;max-width:64ch}
+.about-copy p:last-child{margin-bottom:0}

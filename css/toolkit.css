@@ -1,0 +1,10 @@
+/* TOOLKIT — four columns of skills */
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2.2rem}
+.tool-col h3{
+  font-family:"IBM Plex Mono",monospace;font-size:.78rem;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--ink);
+  padding-bottom:.55rem;margin-bottom:.7rem;border-bottom:1px solid var(--hairline);
+}
+.tool-col ul{list-style:none}
+.tool-col li{padding:.28rem 0;color:var(--slate);font-size:.93rem}
+.tool-col li b{color:var(--ink);font-weight:400}

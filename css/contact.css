@@ -1,0 +1,11 @@
+/* CONTACT — dark band at the bottom */
+.contact{background:var(--ink);color:var(--paper);border-bottom:none}
+.contact .sec-label{color:var(--amber)}
+.contact .sec-label::before{background:var(--amber)}
+.contact h2{color:var(--paper)}
+.contact p{max-width:56ch;color:#B9C4CF;margin-bottom:2rem}
+.contact-links{display:flex;flex-wrap:wrap;gap:.9rem}
+.contact .btn-primary{background:var(--paper);color:var(--ink)}
+.contact .btn-primary:hover{background:var(--amber);color:var(--ink)}
+.contact .btn-ghost{border-color:#3A4C60;color:var(--paper)}
+.contact .btn-ghost:hover{border-color:var(--paper)}

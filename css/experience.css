@@ -1,0 +1,20 @@
+/* EXPERIENCE — vertical timeline */
+.timeline{position:relative;margin-left:.4rem}
+.timeline::before{
+  content:"";position:absolute;left:0;top:.5rem;bottom:.5rem;
+  width:1px;background:var(--hairline);
+}
+.t-item{position:relative;padding:0 0 2.4rem 2.2rem}
+.t-item:last-child{padding-bottom:0}
+.t-item::before{
+  content:"";position:absolute;left:-4px;top:.5rem;
+  width:9px;height:9px;border-radius:50%;
+  background:var(--paper);border:2px solid var(--teal);
+}
+.t-when{
+  font-family:"IBM Plex Mono",monospace;font-size:.78rem;
+  color:var(--amber);letter-spacing:.06em;
+}
+.t-role{font-weight:700;font-size:1.05rem;margin:.2rem 0 .1rem}
+.t-org{color:var(--slate);font-size:.92rem;margin-bottom:.5rem}
+.t-desc{max-width:62ch;color:var(--ink);font-size:.95rem}
