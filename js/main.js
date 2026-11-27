@@ -1,13 +1,15 @@
 /* ==========================================================
-   main.js — assembles the page and runs the scroll animation
+   main.js — assembles the page and shows one section at a time
    ----------------------------------------------------------
    1. Finds every placeholder in index.html that has a
-      data-include="sections/....html" attribute.
-   2. Downloads that file and puts its content in place of the
-      placeholder.
-   3. Once everything is in, starts the fade-in-on-scroll effect
-      and, if the address ends in #about, #contact etc., jumps
-      to that section.
+      data-include="sections/....html" attribute, downloads that
+      file and puts its content in place of the placeholder.
+      If the placeholder also has data-page="...", the section
+      keeps that name.
+   2. Shows only the section whose name matches the address:
+      .../#projects shows Projects, no #... shows the home page.
+      Clicking a nav link changes the address, which switches
+      the section; the browser's back button works too.
    ========================================================== */
 
 async function loadSections() {
@@ -18,36 +20,42 @@ async function loadSections() {
     try {
       const res = await fetch(file);
       if (!res.ok) throw new Error(res.status);
-      slot.outerHTML = await res.text();
+      const tpl = document.createElement('template');
+      tpl.innerHTML = await res.text();
+      const first = tpl.content.firstElementChild;
+      if (first && slot.dataset.page) first.dataset.page = slot.dataset.page;
+      slot.replaceWith(tpl.content);
     } catch (err) {
       slot.innerHTML =
         '<p style="padding:2rem;color:#a33">Could not load ' + file +
-        '. Open the site through Live Server or GitHub Pages, not by double-clicking index.html.</p>';
+        '. Open the site through a local server or GitHub Pages, not by double-clicking index.html.</p>';
       console.error('Failed to load', file, err);
     }
   }));
 
-  startReveal();
-
-  // Sections did not exist when the browser first tried to jump to #hash,
-  // so jump again now that they do.
-  if (location.hash) {
-    const target = document.querySelector(location.hash);
-    if (target) target.scrollIntoView();
-  }
+  showPage();
+  window.addEventListener('hashchange', showPage);
 }
 
-/* Fade sections in as they scroll into view */
-function startReveal() {
-  const obs = new IntersectionObserver((entries) => {
-    entries.forEach((e) => {
-      if (e.isIntersecting) {
-        e.target.classList.add('on');
-        obs.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.12 });
-  document.querySelectorAll('.reveal').forEach((el) => obs.observe(el));
+/* Show the section named in the address, hide the others */
+function showPage() {
+  const pages = [...document.querySelectorAll('[data-page]')];
+  const names = pages.map((el) => el.dataset.page);
+  const wanted = location.hash.slice(1);
+  const current = names.includes(wanted) ? wanted : 'home';
+
+  pages.forEach((el) => {
+    el.hidden = el.dataset.page !== current;
+    // fade the newly shown section in
+    if (!el.hidden) el.querySelectorAll('.reveal').forEach((r) => r.classList.add('on'));
+  });
+
+  // highlight the matching nav link
+  document.querySelectorAll('.topnav a').forEach((a) => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+
+  window.scrollTo(0, 0);
 }
 
 loadSections();
