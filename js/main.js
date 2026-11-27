@@ -12,13 +12,18 @@
       the section; the browser's back button works too.
    ========================================================== */
 
+/* The version number on this script's own link in index.html (main.js?v=13)
+   is added to every section file too, so after an update browsers fetch
+   the new sections instead of using old cached copies. */
+const VERSION = new URL(document.currentScript.src).searchParams.get('v') || '';
+
 async function loadSections() {
   const slots = document.querySelectorAll('[data-include]');
 
   await Promise.all([...slots].map(async (slot) => {
     const file = slot.dataset.include;
     try {
-      const res = await fetch(file);
+      const res = await fetch(VERSION ? file + '?v=' + VERSION : file);
       if (!res.ok) throw new Error(res.status);
       const tpl = document.createElement('template');
       tpl.innerHTML = await res.text();
