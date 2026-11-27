@@ -58,4 +58,23 @@ function showPage() {
   window.scrollTo(0, 0);
 }
 
+/* Pop-up for figures: any link with data-lightbox opens its image
+   full size over the page. Click anywhere or press Esc to close. */
+document.addEventListener('click', (e) => {
+  const link = e.target.closest('a[data-lightbox]');
+  if (!link) return;
+  e.preventDefault();
+  const box = document.createElement('div');
+  box.className = 'lightbox';
+  box.innerHTML = '<button aria-label="Close">&times;</button><img alt=""><p></p>';
+  box.querySelector('img').src = link.href;
+  box.querySelector('img').alt = link.querySelector('img')?.alt || '';
+  box.querySelector('p').textContent = link.dataset.caption || '';
+  const close = () => { box.remove(); document.removeEventListener('keydown', onKey); };
+  const onKey = (k) => { if (k.key === 'Escape') close(); };
+  box.addEventListener('click', close);
+  document.addEventListener('keydown', onKey);
+  document.body.appendChild(box);
+});
+
 loadSections();

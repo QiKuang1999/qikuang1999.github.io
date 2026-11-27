@@ -1,71 +1,159 @@
 <!-- ============ PROJECTS ============ -->
+<!-- One list. Each <details class="proj"> is a row; clicking it opens
+     a wide card (.proj-card) with the summary, details and tools.
+     To add a project, copy one <details> block. Graphs can go
+     inside .proj-card later. -->
 <section id="projects">
   <div class="section-inner">
     <p class="sec-label">Selected Work</p>
     <h2>Projects that shaped my toolkit.</h2>
-    <div class="cards reveal">
-      <article class="card">
-        <p class="card-tag">OECD · TALIS · Method</p>
-        <h3>Multilevel variance decomposition</h3>
-        <p>Decomposing the variance of teacher outcomes into country, school, and within-school components to show where differences actually sit — feeding policy analysis and ISCED-level content in the TALIS Principals Report. <a href="notes/variance-decomposition.html">Read the method note →</a></p>
-        <div class="tools"><span class="chip">multilevel models</span><span class="chip">BRR weights</span><span class="chip">R</span></div>
-      </article>
 
-      <article class="card">
-        <p class="card-tag">OECD · INES</p>
-        <h3>School-level data collection</h3>
-        <p class="t-desc">Initiated the first INES data collection on primary and lower-secondary schools — building the case with existing open databases, securing agreement from country delegates, and designing the collection template. Produced comparable regional-level education statistics and introduced map-based visualisations to present them. Extended the project into a collaboration with the ETER database, covering questionnaire design, validation, and geospatial linkage. Results published in <em>Education at a Glance</em> 2024 (chapters D2 and D5) and 2025 (chapters B4 and D5).</p>
-        <div class="tools"><span class="chip">R</span><span class="chip">GIS</span><span class="chip">regional statistics</span><span class="chip">data visualisation</span></div>     
-      </article>
+    <div class="proj-list reveal">
 
-      <article class="card">
-        <p class="card-tag">OECD · INES</p>
-        <h3>Teachers: UOE PERS &amp; TEACH</h3>
-        <p>Managing the personnel questionnaire and teacher module of the UOE data collection — cleaning, validating, and constructing internationally comparable indicators on the teaching workforce.</p>
-        <div class="tools"><span class="chip">R</span><span class="chip">Stata</span><span class="chip">indicators</span></div>
-      </article>
+      <!-- "open" = this card is expanded when the page loads -->
+      <details class="proj" open>
+        <summary>
+          <span class="proj-num">01</span>
+          <span class="proj-head">
+            <span class="proj-title">School-level data collection</span>
+            <span class="proj-tag">OECD · INES · Education at a Glance</span>
+          </span>
+          <span class="proj-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="proj-card proj-split">
+          <div class="proj-text">
+            <p class="proj-lead">The first INES data collection on primary and lower-secondary schools, turned into comparable regional statistics and maps for <em>Education at a Glance</em>.</p>
+            <p>Built the case with existing open databases, secured agreement from country delegates, and designed the collection template. Extended the project into a collaboration with the ETER database, covering questionnaire design, validation, and geospatial linkage. Results published in <em>Education at a Glance</em> 2024 (chapters D2 and D5) and 2025 (chapters B4 and D5).</p>
+            <div class="tools"><span class="chip">R</span><span class="chip">GIS</span><span class="chip">regional statistics</span><span class="chip">data visualisation</span></div>
+          </div>
+          <!-- Thumbnails: the small -thumb image shows in the card; clicking it
+               opens the full figure (href) in a pop-up, with data-caption below it. -->
+          <div class="proj-thumbs">
+            <a class="thumb" href="images/eag2024-figD2-3.jpg" data-lightbox data-caption="Student-teacher ratios across individual primary schools, metropolitan vs non-metropolitan regions (2022). OECD (2024), Education at a Glance 2024, Figure D2.3.">
+              <img src="images/eag2024-figD2-3-thumb.jpg" alt="Distributions of student-teacher ratios across primary schools, by country and region type" loading="lazy">
+              <span>Fig. D2.3 · School-level distributions</span>
+            </a>
+            <a class="thumb" href="images/eag2024-figD2-6.jpg" data-lightbox data-caption="Share of small schools by subnational region (2022). OECD (2024), Education at a Glance 2024, Figure D2.6.">
+              <img src="images/eag2024-figD2-6-thumb.jpg" alt="Map of the share of small schools by subnational region in Europe" loading="lazy">
+              <span>Fig. D2.6 · Small schools by region</span>
+            </a>
+          </div>
+        </div>
+      </details>
 
-      <article class="card">
-        <p class="card-tag">OECD · INES</p>
-        <h3>Stata → R migration &amp; internal packages</h3>
-        <p>Leading the migration of indicator production pipelines from Stata do-files to reproducible R workflows, with internal R packages that lock in methodological consistency across indicators.</p>
-        <div class="tools"><span class="chip">R packages</span><span class="chip">reproducibility</span><span class="chip">version control</span></div>
-      </article>
+      <details class="proj">
+        <summary>
+          <span class="proj-num">02</span>
+          <span class="proj-head">
+            <span class="proj-title">Multilevel variance decomposition</span>
+            <span class="proj-tag">OECD · TALIS · Method</span>
+          </span>
+          <span class="proj-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="proj-card">
+          <p class="proj-lead">Splitting teacher outcomes into country, school, and within-school variance to show where differences between teachers actually sit.</p>
+          <p>Per-system two-level models and a pooled three-level model, fitted to TALIS's two-stage sample with conditional weights at each level and senate weighting across education systems. Variance components and shares for the TALIS 2024 report on school principals. <a href="notes/variance-decomposition.html">Read the method note →</a></p>
+          <div class="tools"><span class="chip">multilevel models</span><span class="chip">survey weights</span><span class="chip">WeMix</span><span class="chip">R</span></div>
+        </div>
+      </details>
 
-      <article class="card">
-        <p class="card-tag">Master Thesis · PSE</p>
-        <h3>Resilience in the face of climate variability</h3>
-        <p>How climate shocks change household decision-making in Bangladesh — combining satellite rainfall data, spatial analysis, and panel econometrics on household surveys.</p>
-        <div class="tools"><span class="chip">satellite data</span><span class="chip">econometrics</span><span class="chip">QGIS</span><span class="chip">R</span><span class="chip">Stata</span><span class="chip">Python</span></div>
-      </article>
+      <details class="proj">
+        <summary>
+          <span class="proj-num">03</span>
+          <span class="proj-head">
+            <span class="proj-title">Teachers: UOE PERS &amp; TEACH</span>
+            <span class="proj-tag">OECD · INES</span>
+          </span>
+          <span class="proj-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="proj-card">
+          <p class="proj-lead">Managing the personnel questionnaire and teacher module of the UOE data collection.</p>
+          <p>Cleaning, validating, and constructing internationally comparable indicators on the teaching workforce.</p>
+          <div class="tools"><span class="chip">R</span><span class="chip">Stata</span><span class="chip">indicators</span></div>
+        </div>
+      </details>
 
-      <article class="card">
-        <p class="card-tag">Research · India</p>
-        <h3>Environmental regulation &amp; text data</h3>
-        <p>Research assistant on a project on the political economy of environmental regulation in India's sand mining sector. Processed and analysed over 18,000 web-scraped documents in R, and trained supervised machine-learning models to predict document quality. Used QGIS and Python to compute spatial metrics for mining sites — distances, areas, and other geographic parameters — to support the spatial analysis.</p>
-        <div class="tools"><span class="chip">R</span><span class="chip">Python</span><span class="chip">QGIS</span><span class="chip">machine learning</span><span class="chip">text data</span></div>
-      </article>
+      <details class="proj">
+        <summary>
+          <span class="proj-num">04</span>
+          <span class="proj-head">
+            <span class="proj-title">Stata → R migration &amp; internal packages</span>
+            <span class="proj-tag">OECD · INES</span>
+          </span>
+          <span class="proj-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="proj-card">
+          <p class="proj-lead">Moving indicator production from Stata do-files to reproducible R workflows.</p>
+          <p>Internal R packages lock in methodological consistency across indicators, with pipelines under version control in GitLab.</p>
+          <div class="tools"><span class="chip">R packages</span><span class="chip">reproducibility</span><span class="chip">version control</span></div>
+        </div>
+      </details>
 
-      <article class="card">
-        <p class="card-tag">Research · China</p>
-        <h3>Fiscal transfers &amp; population agglomeration</h3>
-        <p>Research assistant on a project on how China's fiscal transfers shape population agglomeration and how far they sit from an efficient allocation. Reviewed the empirical literature and summarised the theoretical models. Collected, cleaned, and name-matched data for 672 cities and 2,863 districts in Stata, estimated TFP at several levels with alternative methods, and built charts of TFP against fiscal transfers across years and regions.</p>
-        <div class="tools"><span class="chip">Stata</span><span class="chip">panel data</span><span class="chip">TFP estimation</span><span class="chip">urban economics</span></div>
-      </article>
+      <details class="proj">
+        <summary>
+          <span class="proj-num">05</span>
+          <span class="proj-head">
+            <span class="proj-title">Resilience in the face of climate variability</span>
+            <span class="proj-tag">Master thesis · PSE</span>
+          </span>
+          <span class="proj-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="proj-card">
+          <p class="proj-lead">How rural households in Bangladesh adapted their farming to floods and droughts, 2009–2018.</p>
+          <p>Combined MODIS satellite flood maps, CRU precipitation data (drought months from the 12-month SPI), annual land-cover maps and the three-wave Bangladesh Integrated Household Survey in two-way fixed-effects models, with mediation analysis and placebo tests. Farmland area barely changed; households adapted within it, shifting plots from rice to other crops after floods and cutting compost and pesticide spending in droughts.</p>
+          <div class="tools"><span class="chip">satellite data</span><span class="chip">econometrics</span><span class="chip">QGIS</span><span class="chip">R</span><span class="chip">Stata</span><span class="chip">Python</span></div>
+        </div>
+      </details>
 
-      <article class="card">
-        <p class="card-tag">Research · China</p>
-        <h3>Social integration after relocation</h3>
-        <p>Led a research team studying the social integration of people relocated under poverty-alleviation policies in Huangping County, Guizhou. Designed a questionnaire capturing economic, social, and psychological effects of relocation, ran on-site surveys and interviews with 500+ relocated residents, officials, and factory managers, and analysed 478 valid responses to propose measures for integration and quality of life. The work won provincial and university prizes in the Challenge Cup competition and was co-authored into a paper in the <em>Journal of Guizhou University</em> (2021).</p>
-        <div class="tools"><span class="chip">survey design</span><span class="chip">fieldwork</span><span class="chip">interviews</span><span class="chip">descriptive analysis</span></div>
-      </article>
+      <details class="proj">
+        <summary>
+          <span class="proj-num">06</span>
+          <span class="proj-head">
+            <span class="proj-title">Environmental regulation &amp; text data</span>
+            <span class="proj-tag">Research · India</span>
+          </span>
+          <span class="proj-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="proj-card">
+          <p class="proj-lead">Machine learning on 18,000+ web-scraped documents about sand-mining regulation in India.</p>
+          <p>Research assistant on the political economy of environmental regulation. Processed and analysed the documents in R and trained supervised models to predict document quality. Used QGIS and Python to compute spatial metrics for mining sites (distances, areas, and other geographic parameters).</p>
+          <div class="tools"><span class="chip">R</span><span class="chip">Python</span><span class="chip">QGIS</span><span class="chip">machine learning</span><span class="chip">text data</span></div>
+        </div>
+      </details>
 
-      <article class="card">
-        <p class="card-tag">Research · China</p>
-        <h3>Mapping development zones</h3>
-        <p>Research assistant on a project on how development zones affect enterprise innovation in China. Mapped over 2,000 development zones in ArcGIS, extracted their geographic boundaries and attributes, and produced zonal statistics in QGIS to link zone characteristics to firm-level outcomes.</p>
-        <div class="tools"><span class="chip">ArcGIS</span><span class="chip">QGIS</span><span class="chip">spatial analysis</span></div>
-      </article>
+      <details class="proj">
+        <summary>
+          <span class="proj-num">07</span>
+          <span class="proj-head">
+            <span class="proj-title">Social integration after relocation</span>
+            <span class="proj-tag">Research · China</span>
+          </span>
+          <span class="proj-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="proj-card">
+          <p class="proj-lead">Led a survey of 500+ people relocated under poverty-alleviation policies in Guizhou; published in the <em>Journal of Guizhou University</em> (2021).</p>
+          <p>Designed a questionnaire on the economic, social, and psychological effects of relocation in Huangping County, ran on-site surveys and interviews with residents, officials, and factory managers, and analysed 478 valid responses to propose measures for integration and quality of life. Won provincial and university prizes in the Challenge Cup competition.</p>
+          <div class="tools"><span class="chip">survey design</span><span class="chip">fieldwork</span><span class="chip">interviews</span></div>
+        </div>
+      </details>
+
+      <details class="proj">
+        <summary>
+          <span class="proj-num">08</span>
+          <span class="proj-head">
+            <span class="proj-title">Fiscal transfers &amp; development zones</span>
+            <span class="proj-tag">Research · China</span>
+          </span>
+          <span class="proj-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="proj-card">
+          <p class="proj-lead">Research assistance on two urban-economics projects: fiscal transfers and population agglomeration, and development zones and firm innovation.</p>
+          <p><b>Fiscal transfers.</b> Collected, cleaned, and name-matched data for 672 cities and 2,863 districts in Stata, estimated TFP at several levels with alternative methods, and charted TFP against fiscal transfers across years and regions.</p>
+          <p><b>Development zones.</b> Mapped 2,000+ development zones in ArcGIS, extracted their boundaries and attributes, and produced zonal statistics in QGIS to link zone characteristics to firm-level outcomes.</p>
+          <div class="tools"><span class="chip">Stata</span><span class="chip">TFP estimation</span><span class="chip">ArcGIS</span><span class="chip">QGIS</span></div>
+        </div>
+      </details>
+
     </div>
   </div>
 </section>
