@@ -3,32 +3,52 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Country, school, or classroom? Variance decomposition of teacher outcomes — Qi Kuang</title>
+<title>Multilevel models on complex survey data: variance decomposition in TALIS — Qi Kuang</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Carlito:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#F7F6F2;--ink:#16283C;--slate:#5B6B7C;--teal:#1F7A72;--amber:#C9922E;--hairline:#DCD8CE;--max:720px}
+:root{--paper:#F7F6F2;--ink:#16283C;--slate:#5B6B7C;--teal:#1F7A72;--amber:#C9922E;--hairline:#DCD8CE;--max:720px;--sans:Calibri,"Carlito","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;--serif:"Newsreader","Songti SC","Noto Serif SC",serif;--mono:"IBM Plex Mono","PingFang SC","Microsoft YaHei",monospace}
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:var(--paper);color:var(--ink);font-family:Calibri,"Carlito",system-ui,sans-serif;font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased}
 ::selection{background:var(--teal);color:#fff}
 a{color:var(--teal);text-decoration:none}
 a:hover{text-decoration:underline;text-underline-offset:3px}
 .topbar{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(247,246,242,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--hairline)}
 .topbar-inner{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:.85rem 1.5rem}
-.wordmark{font-family:"IBM Plex Mono",monospace;font-size:.82rem;letter-spacing:.14em;color:var(--ink);text-transform:uppercase}
+.wordmark{font-family:var(--mono);font-size:.82rem;letter-spacing:.14em;color:var(--ink);text-transform:uppercase}
 .wordmark:hover{color:var(--teal);text-decoration:none}
 .back{font-size:.85rem;font-weight:400;color:var(--slate)}
 article{max-width:var(--max);margin:0 auto;padding:9rem 1.5rem 5rem}
-.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);display:flex;align-items:center;gap:.6rem;margin-bottom:1.2rem}
+.eyebrow{font-family:var(--mono);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);display:flex;align-items:center;gap:.6rem;margin-bottom:1.2rem}
 .eyebrow::before{content:"";width:2rem;height:1px;background:var(--teal)}
-h1{font-family:"Newsreader",serif;font-weight:400;font-size:clamp(2rem,5vw,2.8rem);line-height:1.15;letter-spacing:-.01em;margin-bottom:.8rem}
-.meta{font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--slate);margin-bottom:2.6rem}
-h2{font-family:"Newsreader",serif;font-weight:500;font-size:1.45rem;margin:2.4rem 0 .8rem}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,5vw,2.8rem);line-height:1.15;letter-spacing:-.01em;margin-bottom:.8rem}
+.meta{font-family:var(--mono);font-size:.78rem;color:var(--slate);margin-bottom:2.6rem}
+h2{font-family:var(--serif);font-weight:500;font-size:1.45rem;margin:2.4rem 0 .8rem}
 p{margin-bottom:1.1rem}
 .callout{border-left:3px solid var(--amber);background:#fff;padding:1rem 1.3rem;margin:1.6rem 0;font-size:.95rem;border-radius:0 6px 6px 0}
-code{font-family:"IBM Plex Mono",monospace;font-size:.85em;background:#EDEAE2;padding:.1em .35em;border-radius:3px}
+code{font-family:var(--mono);font-size:.85em;background:#EDEAE2;padding:.1em .35em;border-radius:3px}
 .footerlink{margin-top:3rem;padding-top:1.4rem;border-top:1px solid var(--hairline);font-size:.9rem}
+h3{font-size:1.02rem;font-weight:700;margin:1.6rem 0 .4rem}
+ul.plain{margin:0 0 1.1rem 1.2rem}
+ul.plain li{margin-bottom:.4rem}
+
+/* weights-by-level diagram */
+.levels{background:#fff;border:1px solid var(--hairline);border-radius:8px;padding:1.4rem 1.5rem 1.1rem;margin:1.6rem 0 2rem}
+.levels-label{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:1rem}
+.level{display:grid;grid-template-columns:7.5rem 1fr;gap:1rem;align-items:start;padding:.85rem 0;border-top:1px solid var(--hairline)}
+.level:first-of-type{border-top:0;padding-top:0}
+.level-name{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);padding-top:.2rem}
+.level-name b{display:block;font-family:var(--sans);font-size:1rem;letter-spacing:0;text-transform:none;color:var(--ink)}
+.level-w{font-size:.93rem;color:var(--slate);line-height:1.5}
+.level-w code{font-size:.82em;color:var(--ink)}
+.levels figcaption{font-size:.78rem;color:var(--slate);margin-top:.8rem;line-height:1.5}
+
+/* code excerpt */
+pre{background:#16283C;color:#E4E9EE;border-radius:6px;padding:1.1rem 1.2rem;overflow-x:auto;margin:1.2rem 0 .6rem;font-size:.8rem;line-height:1.6}
+pre code{background:none;padding:0;color:inherit;font-size:1em}
+pre .c{color:#8FA3B5}
+.code-note{font-size:.8rem;color:var(--slate);margin-bottom:1.6rem}
 </style>
 </head>
 <body>
@@ -41,26 +61,83 @@ code{font-family:"IBM Plex Mono",monospace;font-size:.85em;background:#EDEAE2;pa
 
 <article>
   <p class="eyebrow">Method Note 01 · Multilevel models</p>
-  <h1>Country, school, or classroom? Variance decomposition of teacher outcomes</h1>
-  <p class="meta">TALIS 2024 · multilevel models · intraclass correlation · BRR weights</p>
+  <h1>Multilevel models on complex survey data: variance decomposition in TALIS</h1>
+  <p class="meta">TALIS 2024 · multilevel models · survey weights · WeMix · R</p>
 
-  <p>When teacher outcomes — job satisfaction, self-efficacy, working conditions — differ, a natural policy question is <em>where</em> the differences live. Are teachers in some countries systematically better off than in others? Do outcomes vary mostly between schools within a country, so that which school you work in matters most? Or is most of the variation between teachers inside the same school, where system-level levers have little direct grip?</p>
+  <p>When teacher outcomes differ, a natural policy question is <em>where</em> the differences live: between education systems, between schools within a system, or between teachers in the same school. A multilevel variance decomposition answers this by splitting the total variance of an outcome into a component for each level.</p>
 
-  <p>A multilevel variance decomposition answers this by splitting total variance into components at each level. For the TALIS Principals Report, I ran these decompositions for teacher outcomes across country, school, and within-school (teacher) levels, and translated the shares into policy analysis and ISCED-level content.</p>
+  <p>The model itself is not the hard part. An intercept-only random-effects model is textbook material. What makes it difficult is the data: TALIS is a two-stage international survey with unequal selection probabilities at each stage, so the model has to be fitted in a way that respects how the sample was drawn. This note is about that part. I ran these decompositions for the TALIS 2024 report on school principals.</p>
 
-  <h2>The setup</h2>
-  <p>The workhorse is an "empty" (intercept-only) three-level model: teachers nested in schools nested in countries, with a random intercept at each level. The estimated variance components give the share of variation attributable to each level, and the intraclass correlation (ICC) tells you how similar two teachers from the same school (or country) are relative to two teachers drawn at random. A large school-level share points to sorting and school-context effects; a dominant within-school share says most of the story plays out among colleagues in the same building.</p>
+  <h2>Two complementary decompositions</h2>
+  <p>Two different questions call for two different models:</p>
+  <ul class="plain">
+    <li><strong>Within each education system:</strong> a two-level model (teachers in schools), estimated separately for every system. This gives each system its own split between schools and within schools, and allows comparisons across systems.</li>
+    <li><strong>Across systems:</strong> one three-level model (teachers in schools in education systems) on the pooled international sample. This splits the total variance into all three components at once, and shows how much of the variation lies between systems at all.</li>
+  </ul>
+  <p>The shares from the two are not interchangeable: the pooled model's between-school share is averaged over all systems, while the per-system models show how much that share varies from one system to another.</p>
 
-  <h2>What makes it tricky in practice</h2>
-  <p><strong>Weights at every level.</strong> TALIS samples schools first and teachers within them, with unequal probabilities. Multilevel models need weights applied — and appropriately scaled — at each level; getting the scaling wrong biases the variance components, especially the school-level one. Uncertainty then has to respect the design, which is where the BRR replicate weights come in.</p>
-  <p><strong>Unbalanced samples.</strong> The number of sampled teachers per school is small and uneven (often around twenty), so school-level variance is estimated from noisy school means. Part of what looks like "school variance" can be sampling noise, and the decomposition needs to be read with that in mind.</p>
-  <p><strong>Few countries, many teachers.</strong> The country level has far fewer units than the other levels, which makes the country-level variance component the least precisely estimated. Treating countries as fixed rather than random, or presenting decompositions within countries, is sometimes the more defensible choice depending on the question.</p>
-  <p><strong>Shares are descriptive, not causal.</strong> A small between-school share does not mean schools don't matter; it means <em>current</em> differences between schools explain little of the outcome's variation. Composition, measurement error in self-reported scales, and cross-country differences in how constructs are understood all flow into the shares.</p>
+  <h2>Weights at every level</h2>
+  <p>In a single-level analysis, one final weight per respondent is enough. A multilevel likelihood is built level by level, so it needs a weight for each level, and each weight has to mean the right thing at its level:</p>
 
-  <div class="callout">The decompositions fed directly into the TALIS 2024 Principals Report, alongside ISCED-level breakdowns, to help readers see at which level of the system differences in teacher outcomes actually arise.</div>
+  <figure class="levels">
+    <p class="levels-label">Three-level model · which weight enters where</p>
+    <div class="level">
+      <p class="level-name">Level 3<b>Education system</b></p>
+      <p class="level-w">A constant <code>1 / number of systems</code> for every system (senate weighting). Each system contributes equally, whatever its population or sample size; otherwise the largest systems would dominate the pooled estimates.</p>
+    </div>
+    <div class="level">
+      <p class="level-name">Level 2<b>School</b></p>
+      <p class="level-w">The school weight carried in the teacher file. It is already defined within each system, so it serves as the school's weight <em>conditional on</em> its system.</p>
+    </div>
+    <div class="level">
+      <p class="level-name">Level 1<b>Teacher</b></p>
+      <p class="level-w">The <em>conditional</em> teacher weight: the final teacher weight divided by the school weight. The final teacher weight already contains the school's selection probability; leaving it in would count the school stage twice.</p>
+    </div>
+    <figcaption>In the per-system two-level models there is no level 3, and the two original weights are passed unconditioned; the estimation software then does the conditioning itself.</figcaption>
+  </figure>
 
-  <h2>Implementation</h2>
-  <p>Estimation runs in R inside the standardised TALIS workflow, with results tables and StatLinks produced by the same code that builds the rest of the report — so every number in the text can be traced back to a reproducible script.</p>
+  <p>Getting this wrong does not usually produce an error message; it produces plausible-looking but biased variance components, and the school-level component is the most sensitive. That is why the weight construction is the part of the code that deserves the most checking.</p>
+
+  <h2>Estimation in practice</h2>
+  <p>The models are fitted by weighted maximum likelihood with the <code>WeMix</code> package in R, which is built for exactly this case: mixed models with sampling weights at each level. Around the model itself, most of the work is making it run reliably on dozens of systems and several outcomes:</p>
+  <ul class="plain">
+    <li><strong>Minimum sample sizes.</strong> Systems with fewer than 10 schools or 30 teachers are not reported; with fewer units the school-level variance is not estimable in any meaningful way.</li>
+    <li><strong>Missing data.</strong> Cases with missing values on the outcome, identifiers, weights or any control variable are removed listwise, and the minimum-size check is repeated <em>after</em> that, because listwise deletion can push a system below the threshold.</li>
+    <li><strong>Failures are recorded, not dropped.</strong> Each fit is wrapped so that a model that fails to converge, or whose variance components cannot be extracted, still returns a row with a status message. Nothing silently disappears from the results tables.</li>
+  </ul>
+
+  <p>The heart of the pooled model, with variable names simplified:</p>
+<pre><code><span class="c"># conditional teacher weight + senate weight at the system level</span>
+df &lt;- df |&gt;
+  mutate(
+    w_teacher_cond = w_teacher / w_school,
+    w_system       = 1 / n_distinct(system_id)
+  )
+
+<span class="c"># intercept-only three-level model</span>
+fit &lt;- WeMix::mix(
+  outcome ~ 1 + (1 | school_id) + (1 | system_id),
+  data     = df,
+  weights  = c("w_teacher_cond", "w_school", "w_system"),
+  cWeights = TRUE   <span class="c"># weights are already conditional</span>
+)
+
+<span class="c"># variance components -&gt; shares</span>
+v &lt;- fit$varDF   <span class="c"># system, school and residual (teacher) variances</span>
+share_between_systems &lt;- v_system / (v_system + v_school + v_teacher)
+share_between_schools &lt;- v_school / (v_school + v_teacher)   <span class="c"># within systems</span></code></pre>
+  <p class="code-note">Simplified excerpt; variable names are generic.</p>
+
+  <h2>Standard errors</h2>
+  <p>For most TALIS statistics, standard errors come from balanced repeated replication (BRR): the estimate is recomputed with each set of replicate weights. That is not practical here. A single three-level fit on the pooled sample takes minutes, and replication would multiply that by the number of replicates for every outcome and every ISCED level.</p>
+  <p>Instead, the standard errors of the variance components are model-based, taken from the fitted model. The standard errors of the <em>shares</em> are then derived with the delta method: each share is a ratio of variance components, and its standard error follows from the gradient of that ratio with respect to each component. These standard errors should be read as an indication of precision rather than a full design-based estimate, and the report says so.</p>
+
+  <h2>Reading the shares</h2>
+  <ul class="plain">
+    <li><strong>Small, uneven school samples.</strong> Around twenty teachers are sampled per school, so part of what looks like school variance can be sampling noise.</li>
+    <li><strong>Few units at the top.</strong> The system level has far fewer units than the other two, so its variance component is the least precise.</li>
+    <li><strong>Descriptive, not causal.</strong> A small between-school share does not mean schools don't matter; it means current differences between schools account for little of the variation in the outcome.</li>
+  </ul>
 
   <p class="footerlink"><a href="lorenz-gini.html">Next note: Lorenz curves for teacher experience →</a></p>
 </article>

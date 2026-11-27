@@ -8,28 +8,52 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Carlito:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#F7F6F2;--ink:#16283C;--slate:#5B6B7C;--teal:#1F7A72;--amber:#C9922E;--hairline:#DCD8CE;--max:720px}
+:root{--paper:#F7F6F2;--ink:#16283C;--slate:#5B6B7C;--teal:#1F7A72;--amber:#C9922E;--hairline:#DCD8CE;--max:720px;--sans:Calibri,"Carlito","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;--serif:"Newsreader","Songti SC","Noto Serif SC",serif;--mono:"IBM Plex Mono","PingFang SC","Microsoft YaHei",monospace}
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:var(--paper);color:var(--ink);font-family:Calibri,"Carlito",system-ui,sans-serif;font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased}
 ::selection{background:var(--teal);color:#fff}
 a{color:var(--teal);text-decoration:none}
 a:hover{text-decoration:underline;text-underline-offset:3px}
 .topbar{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(247,246,242,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--hairline)}
 .topbar-inner{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:.85rem 1.5rem}
-.wordmark{font-family:"IBM Plex Mono",monospace;font-size:.82rem;letter-spacing:.14em;color:var(--ink);text-transform:uppercase}
+.wordmark{font-family:var(--mono);font-size:.82rem;letter-spacing:.14em;color:var(--ink);text-transform:uppercase}
 .wordmark:hover{color:var(--teal);text-decoration:none}
 .back{font-size:.85rem;font-weight:400;color:var(--slate)}
 article{max-width:var(--max);margin:0 auto;padding:9rem 1.5rem 5rem}
-.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);display:flex;align-items:center;gap:.6rem;margin-bottom:1.2rem}
+.eyebrow{font-family:var(--mono);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);display:flex;align-items:center;gap:.6rem;margin-bottom:1.2rem}
 .eyebrow::before{content:"";width:2rem;height:1px;background:var(--teal)}
-h1{font-family:"Newsreader",serif;font-weight:400;font-size:clamp(2rem,5vw,2.8rem);line-height:1.15;letter-spacing:-.01em;margin-bottom:.8rem}
-.meta{font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--slate);margin-bottom:2.6rem}
-h2{font-family:"Newsreader",serif;font-weight:500;font-size:1.45rem;margin:2.4rem 0 .8rem}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,5vw,2.8rem);line-height:1.15;letter-spacing:-.01em;margin-bottom:.8rem}
+.meta{font-family:var(--mono);font-size:.78rem;color:var(--slate);margin-bottom:2.6rem}
+h2{font-family:var(--serif);font-weight:500;font-size:1.45rem;margin:2.4rem 0 .8rem}
 p{margin-bottom:1.1rem}
 em{font-style:italic}
 .callout{border-left:3px solid var(--amber);background:#fff;padding:1rem 1.3rem;margin:1.6rem 0;font-size:.95rem;border-radius:0 6px 6px 0}
-code{font-family:"IBM Plex Mono",monospace;font-size:.85em;background:#EDEAE2;padding:.1em .35em;border-radius:3px}
+code{font-family:var(--mono);font-size:.85em;background:#EDEAE2;padding:.1em .35em;border-radius:3px}
 .footerlink{margin-top:3rem;padding-top:1.4rem;border-top:1px solid var(--hairline);font-size:.9rem}
+
+/* ---------- interactive Lorenz demo ---------- */
+.demo{background:#fff;border:1px solid var(--hairline);border-radius:8px;padding:1.4rem 1.5rem 1.2rem;margin:1.8rem 0 2rem}
+.demo-label{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:.9rem}
+.demo-body{display:flex;flex-wrap:wrap;gap:1.6rem;align-items:center}
+.demo svg{flex:1 1 300px;max-width:360px;height:auto;overflow:visible}
+.demo svg text{font-family:var(--sans);font-size:11px;fill:var(--slate)}
+.demo .axis{stroke:var(--hairline);stroke-width:1}
+.demo .diag{stroke:var(--slate);stroke-width:1;stroke-dasharray:3 4}
+.demo .area{fill:var(--teal);opacity:.13}
+.demo .curve{fill:none;stroke:var(--teal);stroke-width:2.2;stroke-linejoin:round}
+.demo-side{flex:1 1 220px;display:flex;flex-direction:column;gap:1.1rem}
+.gini{font-family:var(--serif);font-size:2.6rem;line-height:1;color:var(--ink)}
+.gini small{display:block;font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--slate);margin-bottom:.35rem}
+.demo-read{font-size:.9rem;color:var(--slate);line-height:1.5;min-height:3em}
+.demo-read b{color:var(--ink)}
+.ctrl label{display:flex;justify-content:space-between;font-size:.85rem;color:var(--ink);margin-bottom:.3rem}
+.ctrl label span{color:var(--slate)}
+.ctrl input[type=range]{width:100%;accent-color:var(--teal)}
+.seg{display:flex;border:1px solid var(--hairline);border-radius:4px;overflow:hidden}
+.seg button{flex:1;border:0;background:transparent;padding:.4rem .5rem;font:inherit;font-size:.82rem;color:var(--slate);cursor:pointer}
+.seg button+button{border-left:1px solid var(--hairline)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.demo-note{font-size:.78rem;color:var(--slate);margin:1rem 0 0;line-height:1.5}
 </style>
 </head>
 <body>
@@ -52,6 +76,43 @@ code{font-family:"IBM Plex Mono",monospace;font-size:.85em;background:#EDEAE2;pa
   <h2>The idea</h2>
   <p>Rank schools by the share of experienced teachers they employ, from lowest to highest. Then plot the cumulative share of <em>teachers</em> on the horizontal axis against the cumulative share of <em>experienced teachers</em> on the vertical axis. If experience were spread evenly, the curve would follow the 45-degree line; the more it sags below, the more concentrated experienced teachers are in a subset of schools. The Gini coefficient — twice the area between the curve and the diagonal — compresses this into a single number between 0 (perfect equality) and 1 (all experience in one school).</p>
 
+  <!-- Interactive demo. Simulated data only: no TALIS results are shown. -->
+  <figure class="demo" id="lorenz-demo">
+    <p class="demo-label">Try it · simulated schools</p>
+    <div class="demo-body">
+      <svg viewBox="0 0 360 360" role="img" aria-label="Lorenz curve of experienced teachers across simulated schools">
+        <g transform="translate(40,10)">
+          <line class="axis" x1="0" y1="300" x2="300" y2="300"/>
+          <line class="axis" x1="0" y1="0" x2="0" y2="300"/>
+          <path class="area"/>
+          <line class="diag" x1="0" y1="300" x2="300" y2="0"/>
+          <path class="curve"/>
+          <text x="0" y="318">0</text><text x="300" y="318" text-anchor="end">100%</text>
+          <text x="150" y="338" text-anchor="middle">Cumulative share of teachers →</text>
+          <text x="-8" y="300" text-anchor="end">0</text><text x="-8" y="8" text-anchor="end">100%</text>
+          <text transform="translate(-26,150) rotate(-90)" text-anchor="middle">Cumulative share of experienced teachers →</text>
+          <text x="196" y="96" transform="rotate(-45 196 96)" text-anchor="middle" style="font-size:10px">equal distribution</text>
+        </g>
+      </svg>
+      <div class="demo-side">
+        <p class="gini"><small>Gini coefficient</small><span id="gini-val">0.00</span></p>
+        <p class="demo-read" id="gini-read"></p>
+        <div class="ctrl">
+          <label for="sorting">Sorting of experienced teachers <span id="sorting-val"></span></label>
+          <input type="range" id="sorting" min="0" max="100" value="45">
+        </div>
+        <div class="ctrl">
+          <label>School size</label>
+          <div class="seg" id="size">
+            <button type="button" data-size="small" aria-pressed="false">Small (4–10)</button>
+            <button type="button" data-size="large" aria-pressed="true">Large (30–60)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <figcaption class="demo-note">Simulated data: 150 schools whose share of experienced teachers depends on an unobserved school characteristic; the slider sets how strongly. Set sorting to zero and switch to small schools to see the small-school pitfall described below: the Gini stays above zero from lumpiness alone. Real TALIS curves are also built from survey weights.</figcaption>
+  </figure>
+
   <h2>Why weights make it non-trivial</h2>
   <p>TALIS is a complex survey: schools and teachers are sampled with unequal probabilities, so every point on the curve has to be built from <em>weighted</em> cumulative shares. Ignoring weights would systematically distort the curve, because sampling rates differ across strata and school sizes. Standard errors add a second layer: with balanced repeated replication (BRR) weights, the Gini has to be re-estimated on each replicate to get a variance that respects the survey design — a naive analytic formula would understate uncertainty.</p>
 
@@ -60,6 +121,7 @@ code{font-family:"IBM Plex Mono",monospace;font-size:.85em;background:#EDEAE2;pa
   <p><strong>Small schools are noisy.</strong> A school with four teachers can only have experience shares of 0, 25, 50, 75 or 100 percent. This lumpiness inflates measured inequality mechanically in systems with many small schools, and needs to be kept in mind when comparing countries with very different school-size distributions.</p>
   <p><strong>Cross-country comparability.</strong> Differences in sampling designs, target populations, and ISCED coverage mean a Gini gap between two countries mixes real sorting differences with structural ones. The curves are most powerful when read alongside contextual information rather than as a pure ranking.</p>
 
+  <!-- When the brief is published: link "Teaching in Focus brief" below to it. -->
   <div class="callout">The method was developed for a <em>Teaching in Focus</em> brief on how experienced teachers are distributed across schools, and has since been reused in other TALIS analyses.</div>
 
   <h2>Implementation</h2>
@@ -67,5 +129,65 @@ code{font-family:"IBM Plex Mono",monospace;font-size:.85em;background:#EDEAE2;pa
 
   <p class="footerlink"><a href="variance-decomposition.html">← Previous note: variance decomposition of teacher outcomes</a></p>
 </article>
+<script>
+/* Lorenz demo: simulated schools, recomputed on every change */
+(function () {
+  // seeded random numbers, so the picture is the same on every visit
+  let seed = 7;
+  const rand = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
+  const normal = () => Math.sqrt(-2 * Math.log(rand() + 1e-12)) * Math.cos(2 * Math.PI * rand());
+
+  const N = 150, MAX = 60;
+  const schools = Array.from({ length: N }, () => ({
+    z: normal(),                                    // unobserved school characteristic
+    r: rand(),                                      // fixes the school's size within each range
+    u: Array.from({ length: MAX }, rand)            // one draw per teacher
+  }));
+
+  const el = document.getElementById('lorenz-demo');
+  const slider = el.querySelector('#sorting');
+  const curve = el.querySelector('.curve'), area = el.querySelector('.area');
+  let size = 'large';
+
+  function draw() {
+    const s = slider.value / 100 * 2.6;
+    const rows = schools.map((sc) => {
+      const n = size === 'small' ? 4 + Math.floor(sc.r * 7) : 30 + Math.floor(sc.r * 31);
+      const p = 1 / (1 + Math.exp(-(0.4 + s * sc.z)));
+      let e = 0; for (let k = 0; k < n; k++) if (sc.u[k] < p) e++;
+      return { n, e, share: e / n };
+    }).sort((a, b) => a.share - b.share);
+
+    const T = rows.reduce((a, r) => a + r.n, 0), E = rows.reduce((a, r) => a + r.e, 0);
+    let x = 0, y = 0, gini = 1;
+    const pts = [[0, 0]];
+    rows.forEach((r) => {
+      const nx = x + r.n / T, ny = y + r.e / E;
+      gini -= (nx - x) * (ny + y);
+      x = nx; y = ny; pts.push([x, y]);
+    });
+    // share of experienced teachers held by the 20% of teachers in the best-staffed schools
+    let top = 0;
+    for (let i = 1; i < pts.length; i++) if (pts[i][0] >= 0.8) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i]; top = 1 - (y0 + (y1 - y0) * (0.8 - x0) / (x1 - x0)); break; }
+
+    const P = ([a, b]) => (a * 300).toFixed(1) + ',' + (300 - b * 300).toFixed(1);
+    const line = 'M' + pts.map(P).join('L');
+    curve.setAttribute('d', line);
+    area.setAttribute('d', line + 'L0,300Z');
+    el.querySelector('#gini-val').textContent = gini.toFixed(2);
+    el.querySelector('#sorting-val').textContent = ['none', 'weak', 'moderate', 'strong', 'very strong'][Math.min(4, Math.round(slider.value / 25))];
+    el.querySelector('#gini-read').innerHTML =
+      'The best-staffed schools, with 20% of all teachers, employ <b>' + Math.round(top * 100) + '%</b> of the experienced ones (20% if equal).';
+  }
+
+  slider.addEventListener('input', draw);
+  el.querySelectorAll('#size button').forEach((b) => b.addEventListener('click', () => {
+    size = b.dataset.size;
+    el.querySelectorAll('#size button').forEach((o) => o.setAttribute('aria-pressed', o === b));
+    draw();
+  }));
+  draw();
+})();
+</script>
 </body>
 </html>
