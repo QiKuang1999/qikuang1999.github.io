@@ -1,4 +1,4 @@
-/* HERO — big headline at the top + animated contour lines */
+/* HERO — big headline at the top + animated dot map of Europe */
 .hero{
   position:relative;overflow:hidden;
   padding:9.5rem 1.5rem 6rem;
@@ -34,25 +34,10 @@ h1 .accent{font-style:italic;color:var(--teal)}
 .hero-meta span b{color:var(--ink);font-weight:700}
 .btn-logo{width:1rem;height:1rem;fill:currentColor;flex:none}
 
-/* contour signature */
-.contours{
-  position:absolute;inset:0;z-index:1;pointer-events:none;
-  opacity:.5;
+/* animated dot map of Europe (js/hero-map.js) */
+.hero-map{
+  position:absolute;z-index:1;pointer-events:none;
+  top:5.5rem;right:5%;width:46%;height:calc(100% - 7.5rem);
+  opacity:.9;
 }
-.contours svg{position:absolute;right:-8%;top:-10%;width:70%;min-width:640px;height:130%}
-.contours path{
-  fill:none;stroke:var(--ink);stroke-width:1;opacity:.16;
-  stroke-dasharray:2400;stroke-dashoffset:2400;
-  animation:draw 3.2s ease forwards;
-}
-.contours path:nth-child(2){animation-delay:.15s;stroke:var(--teal);opacity:.3}
-.contours path:nth-child(3){animation-delay:.3s}
-.contours path:nth-child(4){animation-delay:.45s;stroke:var(--teal);opacity:.22}
-.contours path:nth-child(5){animation-delay:.6s}
-.contours path:nth-child(6){animation-delay:.75s;opacity:.12}
-.contours path:nth-child(7){animation-delay:.9s;stroke:var(--amber);opacity:.35}
-@keyframes draw{to{stroke-dashoffset:0}}
-@media(prefers-reduced-motion:reduce){
-  .contours path{animation:none;stroke-dashoffset:0}
-}
-@media(max-width:760px){.contours{opacity:.28}}
+@media(max-width:900px){.hero-map{width:100%;right:0;opacity:.22}}

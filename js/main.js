@@ -40,6 +40,7 @@ async function loadSections() {
 
   showPage();
   window.addEventListener('hashchange', showPage);
+  document.dispatchEvent(new Event('sections-loaded'));
 }
 
 /* Show the section named in the address, hide the others */
