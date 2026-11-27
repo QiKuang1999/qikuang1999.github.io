@@ -32,6 +32,7 @@ h1 .accent{font-style:italic;color:var(--teal)}
   font-size:.92rem;color:var(--slate);
 }
 .hero-meta span b{color:var(--ink);font-weight:700}
+.btn-logo{width:1rem;height:1rem;fill:currentColor;flex:none}
 
 /* contour signature */
 .contours{
