@@ -1,4 +1,5 @@
 /* TOOLKIT — four columns of skills */
+.tool-intro{max-width:62ch;color:var(--slate);margin:-.6rem 0 2.4rem}
 .tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2.2rem}
 .tool-col h3{
   font-family:var(--mono);font-size:.78rem;
@@ -6,5 +7,5 @@
   padding-bottom:.55rem;margin-bottom:.7rem;border-bottom:1px solid var(--hairline);
 }
 .tool-col ul{list-style:none}
-.tool-col li{padding:.28rem 0;color:var(--slate);font-size:.93rem}
+.tool-col li{padding:.3rem 0;color:var(--slate);font-size:.93rem;line-height:1.45}
 .tool-col li b{color:var(--ink);font-weight:400}
